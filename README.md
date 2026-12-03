@@ -1,2 +1,7 @@
-# anybrowser
-ANY BROWSER — Premium Android Browser by SUMIT CREATOR  ANY BROWSER is a fast, secure and lightweight Android browser designed for users who value speed and privacy. Built with a premium black gaming neon interface, ANY BROWSER delivers a smooth browsing experience without tracking, ads or unnecessary bloat.
+# ANY BROWSER — SUMIT CREATOR
+
+Premium Android browser ecosystem with public website, admin panel, and Firebase backend.
+
+© 2026 SUMIT CREATOR. All Rights Reserved.
+
+## 📁 Project Structure

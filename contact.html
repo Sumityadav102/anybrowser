@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - ANY BROWSER | SUMIT CREATOR</title>
+  <meta name="description" content="Contact SUMIT CREATOR for support, feedback or questions about ANY BROWSER.">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="./index.html" class="logo">ANY <span>BROWSER</span></a>
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./faq.html">FAQ</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="container" style="padding:60px 0;max-width:600px;">
+    <h1 style="font-size:2.5rem;margin-bottom:24px;text-align:center;">Contact <span style="color:#168bff;">Us</span></h1>
+    <div class="card">
+      <input type="text" id="name" placeholder="Your Name">
+      <input type="email" id="email" placeholder="Your Email">
+      <textarea id="message" rows="5" placeholder="Your Message"></textarea>
+      <button class="btn" style="width:100%;" onclick="sendMessage()">Send Message</button>
+      <p id="contact-msg" style="margin-top:12px;text-align:center;"></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 SUMIT CREATOR. All Rights Reserved.</p>
+      <a href="./admin/login.html" class="admin-link">Admin Panel Login</a>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { db } from './js/firebase-config.js';
+    import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    window.sendMessage = async () => {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const msg = document.getElementById('contact-msg');
+      if (!name || !email || !message) { msg.style.color = '#ff5555'; msg.textContent = 'Please fill all fields.'; return; }
+      try {
+        await addDoc(collection(db, 'contact_messages'), {
+          name, email, message, submittedAt: serverTimestamp(), isRead: false
+        });
+        msg.style.color = '#168bff'; msg.textContent = '✅ Message sent successfully!';
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('message').value = '';
+      } catch (e) {
+        msg.style.color = '#ff5555'; msg.textContent = 'Error: ' + e.message;
+      }
+    };
+  </script>
+</body>
+</html>

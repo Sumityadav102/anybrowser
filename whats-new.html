@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's New - ANY BROWSER | SUMIT CREATOR</title>
+  <meta name="description" content="See the latest updates, improvements and bug fixes in the newest ANY BROWSER release by SUMIT CREATOR.">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="./index.html" class="logo">ANY <span>BROWSER</span></a>
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./whats-new.html">What's New</a></li>
+          <li><a href="./download.html">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="container" style="padding:60px 0;max-width:800px;">
+    <h1 style="font-size:2.5rem;margin-bottom:24px;">What's <span style="color:#168bff;">New</span></h1>
+    <div id="release-notes" class="card">
+      <p style="color:#a0a0a0;">Loading latest release notes...</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 SUMIT CREATOR. All Rights Reserved.</p>
+      <a href="./admin/login.html" class="admin-link">Admin Panel Login</a>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { db } from './js/firebase-config.js';
+    import { collection, query, where, getDocs, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    const el = document.getElementById('release-notes');
+    (async () => {
+      try {
+        const q = query(collection(db, 'app_versions'),
+                        where('isPublished', '==', true),
+                        orderBy('releaseDate', 'desc'), limit(1));
+        const snap = await getDocs(q);
+        if (snap.empty) { el.innerHTML = '<p style="color:#a0a0a0;">No release yet.</p>'; return; }
+        const v = snap.docs[0].data();
+        el.innerHTML = `<h2 style="color:#168bff;">Version ${v.versionNumber} — ${v.versionName}</h2>
+          <p style="color:#a0a0a0;margin:12px 0;">Released: ${new Date(v.releaseDate.seconds*1000).toLocaleDateString()}</p>
+          <p style="white-space:pre-line;margin-top:16px;">${v.whatsNew || 'No release notes provided.'}</p>`;
+      } catch (e) {
+        el.innerHTML = `<p style="color:#ff5555;">Error: ${e.message}</p>`;
+      }
+    })();
+  </script>
+</body>
+</html>

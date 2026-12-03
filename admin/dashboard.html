@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - ANY BROWSER</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">ADMIN <span>PANEL</span></a>
+        <button class="btn btn-outline" onclick="logout()">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="container admin-panel">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="value" id="stat-downloads">0</div><div class="label">Total Downloads</div></div>
+      <div class="stat-card"><div class="value" id="stat-versions">0</div><div class="label">App Versions</div></div>
+      <div class="stat-card"><div class="value" id="stat-messages">0</div><div class="label">Contact Messages</div></div>
+    </div>
+
+    <h2 style="margin-bottom:20px;">APK Upload</h2>
+    <div class="card" style="margin-bottom:40px;">
+      <input type="text" id="verNum" placeholder="Version Number (e.g. 1.0.1)">
+      <input type="text" id="verName" placeholder="Version Name (e.g. Stable Release)">
+      <textarea id="verNotes" placeholder="What's New in this release"></textarea>
+      <input type="text" id="verMinAndroid" placeholder="Minimum Android (e.g. 8.0)">
+      <input type="file" id="apkFile" accept=".apk">
+      <button class="btn" onclick="uploadAPK()">Upload & Publish</button>
+      <p id="upload-msg" style="margin-top:12px;"></p>
+    </div>
+
+    <h2 style="margin-bottom:20px;">Published Versions</h2>
+    <table>
+      <thead><tr><th>Version</th><th>Name</th><th>Downloads</th><th>Status</th></tr></thead>
+      <tbody id="versions-table"></tbody>
+    </table>
+  </section>
+
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>
